@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Home | Portfolio</title>
     <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -32,16 +33,18 @@
         <li>Git & GitHub Version Control</li>
       </ul>
     </section>
-
+    
     <section>
-     <form action="#" method="POST">
-  <!-- Fieldset groups related form elements -->
-  <fieldset>
-    <!-- Legend describes the group -->
-    <legend>Contact Information</legend>
+      <form id="contact-form" action="#" method="POST" novalidate>
+        <fieldset>
+          <legend>Contact Information</legend>
+          <div class="form-group">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" aria-describedby="name-error">
+            <span id="name-error" class="error-message" role="alert"></span>
+          </div>
 
     <div class="form-group">
-      <!-- Label 'for' attribute MUST match the input 'id' -->
    <form id="contact-form" action="#" method="POST" novalidate>
       <fieldset>
         <legend>Contact Information</legend>
