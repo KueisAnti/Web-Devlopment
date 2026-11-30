@@ -56,3 +56,17 @@ p {
 #main-header nav a {
   color: #ffffff;
   text-decoration: none; /* This optional line removes the underline */}
+.hidden {
+  display: none;
+}
+
+.active-panel {
+  border-left: 4px solid #1d4ed8;
+  background-color: #f8fafc;
+}
+
+.error-message {
+  color: #cc0000;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
