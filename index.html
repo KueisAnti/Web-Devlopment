@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Home | Portfolio</title>
     <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -25,8 +26,10 @@
   <img src="profile.jpg" alt="Headshot of Q smiling">
   <p>Hello! I am a web development student building functional, accessible web applications.</p>
     </section>
-
-<section>
+<button id="toggle-highlights-btn" type="button" aria-expanded="true" aria-controls="highlights-section">
+  Toggle Featured Highlights
+</button>
+<section id="highlights-section">
       <h2>Featured Highlights</h2>
       <div class="highlights-container">
         <div class="highlight-card">
