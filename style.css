@@ -65,9 +65,9 @@ p {
   background-color: #f8fafc;
 }
 
-.IMG_3978.jpeg {
-  width: 180px;
-  height: 180px;
+img[src="IMG_3978.jpeg"] {
+  width: 120px;
+  height: 120px;
   max-width: 100%;
   object-fit: cover;
   border-radius: 50%;
