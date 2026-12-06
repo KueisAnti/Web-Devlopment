@@ -66,12 +66,13 @@ p {
 }
 
 img[src="IMG_3978.jpeg"] {
-  width: 120px;
-  height: 120px;
-  max-width: 100%;
+  width: 72px !important;
+  height: 72px !important;
+  max-width: 72px !important;
   object-fit: cover;
   border-radius: 50%;
   display: block;
+  margin: 10px 0;
 }
 .error-message {
   color: #cc0000;
