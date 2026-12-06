@@ -66,9 +66,9 @@ p {
 }
 
 img[src="IMG_3795.jpeg"] {
-  width: 50px !important;
-  height: 50px !important;
-  max-width: 50px !important;
+  width: 110px;
+  height: 110px;
+  max-width: 100%;
   object-fit: cover;
   border-radius: 50%;
   display: block;
