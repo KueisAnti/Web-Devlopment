@@ -79,3 +79,14 @@ img[src="IMG_3795.jpeg"] {
   font-size: 0.9rem;
   margin-top: 0.25rem;
 }
+
+.error-msg {
+  color: #c62828;
+  border-left: 4px solid #c62828;
+  font-weight: 600;
+}
+
+[aria-invalid="true"] {
+  border-color: #c62828;
+  outline-color: #c62828;
+}
