@@ -10,7 +10,7 @@ if (toggleHighlightsBtn && highlightsSection) {
 }
 
 // 2. Form Validation: Inline errors + clear on input (no alert())
-const contactForm = document.querySelector("#contact-form");
+
 
 if (contactForm) {
   const nameInput = contactForm.querySelector("#name");
