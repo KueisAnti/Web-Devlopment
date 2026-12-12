@@ -1,3 +1,47 @@
+// 1. Home page: Toggle Featured Highlights section
+const toggleHighlightsBtn = document.querySelector("#toggle-highlights-btn");
+const featuredHighlights = document.querySelector("#featured-highlights");
+
+if (toggleHighlightsBtn && featuredHighlights) {
+  toggleHighlightsBtn.addEventListener("click", () => {
+    const isHidden = featuredHighlights.classList.toggle("hidden");
+    toggleHighlightsBtn.setAttribute("aria-expanded", String(!isHidden));
+  });
+}
+
+// 2. GitHub Activity Snapshot button handler
+const loadGithubBtn = document.querySelector("#load-github-btn");
+const githubStatus = document.querySelector("#github-status");
+const githubCard = document.querySelector("#github-card");
+
+if (loadGithubBtn && githubStatus && githubCard) {
+  loadGithubBtn.addEventListener("click", () => {
+    githubStatus.textContent = "Loading GitHub profile...";
+    githubCard.classList.add("hidden");
+
+    fetch("https://api.github.com/users/KueisAnti")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        githubStatus.textContent = "GitHub profile loaded.";
+        githubCard.classList.remove("hidden");
+        githubCard.innerHTML = `
+          <p><strong>User:</strong> ${data.login}</p>
+          <p><strong>Public Repos:</strong> ${data.public_repos}</p>
+          <p><strong>Followers:</strong> ${data.followers}</p>
+        `;
+      })
+      .catch((error) => {
+        githubStatus.textContent = `Could not load profile: ${error.message}`;
+      });
+  });
+}
+
+// 3. Contact form validation + API fetch
 const contactForm = document.querySelector("#contact-form");
 
 if (contactForm) {
@@ -20,12 +64,15 @@ if (contactForm) {
     [messageInput, messageError],
   ];
 
-  // Clear error message automatically when the user starts typing/correcting a field
+  // Clear field errors automatically as the user types/corrects input
   fields.forEach(([input, errorEl]) => {
+    if (!input || !errorEl) return;
     input.addEventListener("input", () => {
       errorEl.textContent = "";
       input.removeAttribute("aria-invalid");
-      formStatus.textContent = "";
+      if (formStatus) {
+        formStatus.textContent = "";
+      }
     });
   });
 
@@ -33,44 +80,48 @@ if (contactForm) {
     event.preventDefault();
 
     let isValid = true;
-    formStatus.textContent = "";
-    apiResult.textContent = "";
+    if (formStatus) formStatus.textContent = "";
+    if (apiResult) apiResult.textContent = "";
 
-    if (!nameInput.value.trim()) {
-      nameError.textContent = "Please enter your full name.";
-      nameInput.setAttribute("aria-invalid", "true");
+    if (!nameInput || !nameInput.value.trim()) {
+      if (nameError) nameError.textContent = "Please enter your full name.";
+      if (nameInput) nameInput.setAttribute("aria-invalid", "true");
       isValid = false;
     }
 
-    const emailValue = emailInput.value.trim();
+    const emailValue = emailInput ? emailInput.value.trim() : "";
     if (!emailValue) {
-      emailError.textContent = "Please enter your email address.";
-      emailInput.setAttribute("aria-invalid", "true");
+      if (emailError) emailError.textContent = "Please enter your email address.";
+      if (emailInput) emailInput.setAttribute("aria-invalid", "true");
       isValid = false;
     } else if (!emailValue.includes("@")) {
-      emailError.textContent = "Email must include '@'.";
-      emailInput.setAttribute("aria-invalid", "true");
+      if (emailError) emailError.textContent = "Email must include '@'.";
+      if (emailInput) emailInput.setAttribute("aria-invalid", "true");
       isValid = false;
     }
 
-    if (!topicInput.value.trim()) {
-      topicError.textContent = "Please enter a topic.";
-      topicInput.setAttribute("aria-invalid", "true");
+    if (!topicInput || !topicInput.value.trim()) {
+      if (topicError) topicError.textContent = "Please enter a topic.";
+      if (topicInput) topicInput.setAttribute("aria-invalid", "true");
       isValid = false;
     }
 
-    if (!messageInput.value.trim()) {
-      messageError.textContent = "Please enter a message.";
-      messageInput.setAttribute("aria-invalid", "true");
+    if (!messageInput || !messageInput.value.trim()) {
+      if (messageError) messageError.textContent = "Please enter a message.";
+      if (messageInput) messageInput.setAttribute("aria-invalid", "true");
       isValid = false;
     }
 
     if (!isValid) {
-      formStatus.textContent = "Please fix the highlighted fields above.";
+      if (formStatus) {
+        formStatus.textContent = "Please fix the highlighted fields above.";
+      }
       return;
     }
 
-    formStatus.textContent = "Submitting and fetching public profile data...";
+    if (formStatus) {
+      formStatus.textContent = "Submitting and fetching public profile data...";
+    }
 
     fetch("https://api.github.com/users/KueisAnti")
       .then((response) => {
@@ -80,21 +131,20 @@ if (contactForm) {
         return response.json();
       })
       .then((data) => {
-        formStatus.textContent = "Form submitted successfully.";
-        apiResult.textContent = `GitHub User: ${data.login} | Public Repos: ${data.public_repos}`;
+        if (formStatus) {
+          formStatus.textContent = "Form submitted successfully.";
+        }
+        if (apiResult) {
+          apiResult.textContent = `GitHub User: ${data.login} | Public Repos: ${data.public_repos}`;
+        }
       })
       .catch((error) => {
-        formStatus.textContent = "Form validated, but API data could not be loaded.";
-        apiResult.textContent = `Error: ${error.message}`;
+        if (formStatus) {
+          formStatus.textContent = "Form validated, but API data could not be loaded.";
+        }
+        if (apiResult) {
+          apiResult.textContent = `Error: ${error.message}`;
+        }
       });
-  });
-}
-
-const toggleHighlightsBtn = document.querySelector("#toggle-highlights-btn");
-const featuredHighlights = document.querySelector("#featured-highlights");
-
-if (toggleHighlightsBtn && featuredHighlights) {
-  toggleHighlightsBtn.addEventListener("click", () => {
-    featuredHighlights.classList.toggle("hidden");
   });
 }
