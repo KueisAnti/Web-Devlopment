@@ -89,3 +89,12 @@ if (contactForm) {
       });
   });
 }
+
+const toggleHighlightsBtn = document.querySelector("#toggle-highlights-btn");
+const featuredHighlights = document.querySelector("#featured-highlights");
+
+if (toggleHighlightsBtn && featuredHighlights) {
+  toggleHighlightsBtn.addEventListener("click", () => {
+    featuredHighlights.classList.toggle("hidden");
+  });
+}
