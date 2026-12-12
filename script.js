@@ -89,3 +89,106 @@ if (loadGithubBtn && githubStatus && githubCard) {
     }
   });
 }
+
+const contactForm = document.querySelector("#contact-form");
+
+if (contactForm) {
+  const nameInput = document.querySelector("#full-name");
+  const emailInput = document.querySelector("#email");
+  const topicInput = document.querySelector("#topic");
+  const messageInput = document.querySelector("#message");
+
+  const nameError = document.querySelector("#name-error");
+  const emailError = document.querySelector("#email-error");
+  const topicError = document.querySelector("#topic-error");
+  const messageError = document.querySelector("#message-error");
+  const formStatus = document.querySelector("#form-status");
+  const apiResult = document.querySelector("#api-result");
+
+  function setError(input, errorEl, message) {
+    errorEl.textContent = message;
+    input.setAttribute("aria-invalid", "true");
+  }
+
+  function clearError(input, errorEl) {
+    errorEl.textContent = "";
+    input.removeAttribute("aria-invalid");
+  }
+
+  const fields = [
+    [nameInput, nameError],
+    [emailInput, emailError],
+    [topicInput, topicError],
+    [messageInput, messageError],
+  ];
+
+  // Clear field errors automatically as the user types/fixes input
+  fields.forEach(([input, errorEl]) => {
+    input.addEventListener("input", () => {
+      clearError(input, errorEl);
+      formStatus.textContent = "";
+    });
+  });
+
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    let isValid = true;
+    formStatus.textContent = "";
+    apiResult.textContent = "";
+
+    if (!nameInput.value.trim()) {
+      setError(nameInput, nameError, "Please enter your full name.");
+      isValid = false;
+    } else {
+      clearError(nameInput, nameError);
+    }
+
+    const emailValue = emailInput.value.trim();
+    if (!emailValue) {
+      setError(emailInput, emailError, "Please enter your email address.");
+      isValid = false;
+    } else if (!emailValue.includes("@")) {
+      setError(emailInput, emailError, "Email must include '@'.");
+      isValid = false;
+    } else {
+      clearError(emailInput, emailError);
+    }
+
+    if (!topicInput.value.trim()) {
+      setError(topicInput, topicError, "Please enter a topic.");
+      isValid = false;
+    } else {
+      clearError(topicInput, topicError);
+    }
+
+    if (!messageInput.value.trim()) {
+      setError(messageInput, messageError, "Please enter a message.");
+      isValid = false;
+    } else {
+      clearError(messageInput, messageError);
+    }
+
+    if (!isValid) {
+      formStatus.textContent = "Please fix the errors above before submitting.";
+      return;
+    }
+
+    formStatus.textContent = "Validation passed! Fetching public GitHub profile data...";
+
+    fetch("https://api.github.com/users/KueisAnti")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        formStatus.textContent = "Form submitted successfully.";
+        apiResult.textContent = `GitHub User: ${data.login} | Public Repos: ${data.public_repos}`;
+      })
+      .catch((error) => {
+        formStatus.textContent = "Form validated, but external data could not be loaded.";
+        apiResult.textContent = `Error: ${error.message}`;
+      });
+  });
+}
