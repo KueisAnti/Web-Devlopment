@@ -90,3 +90,17 @@ img[src="IMG_3795.jpeg"] {
   border-color: #c62828;
   outline-color: #c62828;
 }
+
+p.error-msg,
+.error-msg,
+#form-status {
+  color: #c62828;
+  border-left-color: #c62828;
+  font-weight: 600;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: #c62828;
+  outline-color: #c62828;
+}
