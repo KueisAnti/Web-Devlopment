@@ -2,13 +2,6 @@
 const toggleHighlightsBtn = document.querySelector("#toggle-highlights-btn");
 const featuredHighlights = document.querySelector("#featured-highlights");
 
-if (toggleHighlightsBtn && featuredHighlights) {
-  toggleHighlightsBtn.addEventListener("click", () => {
-    const isHidden = featuredHighlights.classList.toggle("hidden");
-    toggleHighlightsBtn.setAttribute("aria-expanded", String(!isHidden));
-  });
-}
-
 // 2. GitHub Activity Snapshot button handler
 const loadGithubBtn = document.querySelector("#load-github-btn");
 const githubStatus = document.querySelector("#github-status");
