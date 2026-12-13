@@ -1,6 +1,5 @@
 // 1. Home page: Toggle Featured Highlights section
-const toggleHighlightsBtn = document.querySelector("#toggle-highlights-btn");
-const featuredHighlights = document.querySelector("#featured-highlights");
+
 
 // 2. GitHub Activity Snapshot button handler
 const loadGithubBtn = document.querySelector("#load-github-btn");
