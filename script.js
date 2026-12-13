@@ -148,3 +148,14 @@ if (contactForm) {
       });
   });
 }
+const toggleHighlightsBtn = document.querySelector("#toggle-highlights-btn");
+const highlightsSection =
+  document.querySelector("#highlights-section") ||
+  document.querySelector("#featured-highlights");
+
+if (toggleHighlightsBtn && highlightsSection) {
+  toggleHighlightsBtn.addEventListener("click", () => {
+    const isHidden = highlightsSection.classList.toggle("hidden");
+    toggleHighlightsBtn.setAttribute("aria-expanded", String(!isHidden));
+  });
+}
