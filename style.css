@@ -104,3 +104,25 @@ textarea[aria-invalid="true"] {
   border-color: #c62828;
   outline-color: #c62828;
 }
+/* Hide empty error/status/result containers so no boxes or red lines appear */
+#contact-form .error-msg:empty,
+#form-status:empty,
+#api-result:empty,
+#github-status:empty,
+#github-card:empty {
+  display: none !important;
+}
+
+/* When error text IS present, show ONLY red text—no box, border, or left stripe */
+#contact-form .error-msg:not(:empty) {
+  display: block !important;
+  color: #c62828 !important;
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  box-shadow: none !important;
+  padding: 0.2rem 0 0 0 !important;
+  margin: 0 !important;
+  font-weight: 600;
+}
